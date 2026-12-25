@@ -96,7 +96,7 @@ def report(seq, cds, orfs):
 if __name__ == "__main__":
     seq, cds = read_genbank(ROOT / "data" / "NC_005816.gb")
     orfs = find_orfs(seq)
-    (ROOT / "docs" / "index.html").write_text(report(seq, cds, orfs), encoding="utf-8")
+    (ROOT / "docs" / "informe.html").write_text(report(seq, cds, orfs), encoding="utf-8")
     print(len(seq), len(cds), len(orfs), evaluate(orfs, cds))
     for m in (30, 60, 90, 120, 150):
         print(m, len(find_orfs(seq, m)), evaluate(find_orfs(seq, m), cds))
