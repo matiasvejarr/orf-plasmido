@@ -91,7 +91,7 @@ def report(seq, cds, orfs):
 <table><tr><th>Codones</th><th>Genes recuperados</th><th>Sensibilidad</th><th>Precisión</th></tr>{rows}</table>
 <h2>Limitaciones</h2>
 <p>Un solo plásmido, tratado como lineal. La anotación de referencia también es en parte computacional.</p>
-</html>"""
+<script src="/i18n.js" defer></script></html>"""
 
 
 if __name__ == "__main__":
