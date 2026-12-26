@@ -1,14 +1,21 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORF Explorer</title><link rel="stylesheet" href="estilo.css"></head><body>
-<header><h1>ORF Explorer</h1><p>Encuentra genes posibles en una secuencia de ADN, en tu navegador.</p></header>
+<header><h1>ORF Explorer</h1><p>Busca marcos abiertos de lectura y sus proteínas.</p></header>
 <main>
-<textarea id="entrada" rows="5" placeholder="Pega una secuencia FASTA"></textarea>
-<p><button id="analizar">Analizar</button> <button id="ejemplo">Usar plásmido pPCP1</button> <button id="csv">Descargar CSV</button></p>
-<label>Largo mínimo: <b id="val">90</b> codones <input type="range" id="min" min="20" max="300" step="10" value="90"></label>
-<div class="datos" id="datos"></div>
-<h2>Mapa por marco de lectura</h2><div id="mapa"></div>
-<p>Cada color es un marco. En gris, los genes anotados (solo en el ejemplo).</p>
-<h2>ORF y proteínas</h2><div class="tabla"><table id="tabla"></table></div>
-<p><a href="informe.html">Ver validación</a> · <a href="https://github.com/matiasvejarr/orf-plasmido">Código</a></p>
-</main>
-<script src="data.js"></script><script src="orf.js"></script><script src="app.js"></script></body></html>
+<section class="card"><h2>Secuencia</h2>
+<textarea id="entrada" rows="6" placeholder="Secuencia FASTA o número de acceso, por ejemplo NC_005816"></textarea>
+<p>Desde <input id="desde" type="number" min="1" size="8"> hasta <input id="hasta" type="number" min="1" size="8"></p>
+<h2>Parámetros</h2>
+<p>Largo mínimo (nt) <select id="min"><option>30</option><option>75</option><option selected>150</option><option>300</option><option>600</option></select></p>
+<p>Código genético <select id="codigo"><option value="1">1. Estándar</option><option value="2">2. Mitocondrial de vertebrados</option><option value="11" selected>11. Bacterias, arqueas y plastidios</option></select></p>
+<p>Codón de inicio <select id="inicio"><option value="atg">Solo ATG</option><option value="alt" selected>ATG y alternativos</option><option value="todo">Cualquiera (de stop a stop)</option></select></p>
+<p><label><input type="checkbox" id="anidados"> Ignorar ORF anidados</label></p>
+<p><button id="analizar">Buscar ORF</button> <button id="ejemplo">Ejemplo pPCP1</button> <button id="limpiar">Limpiar</button></p>
+<p id="estado" role="status"></p></section>
+<h2>Visor</h2><div id="mapa"></div>
+<p>Haz clic en un ORF del mapa o de la tabla.</p>
+<section class="card"><h2 id="sel">Proteína</h2><p class="prot" id="proteina"></p><p><a id="blast" target="_blank" rel="noopener">Comparar con BLASTp</a></p></section>
+<p><button id="fasta">Descargar proteínas (FASTA)</button></p>
+<div class="tabla"><table id="tabla"></table></div>
+<p>Solo muestra ORF completos (con codón de término). <a href="informe.html">Validación</a> · <a href="https://github.com/matiasvejarr/orf-plasmido">Código</a></p>
+</main><script src="data.js"></script><script src="orf.js"></script><script src="app.js"></script></body></html>

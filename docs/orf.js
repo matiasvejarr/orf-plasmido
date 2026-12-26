@@ -1,25 +1,27 @@
 const COLORES = ['#ff5d73', '#ffa630', '#2ec4b6', '#7b6cf6', '#3a86ff', '#c65ccf'];
 const BASES = 'TCAG', AA = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
 const revcomp = s => [...s].reverse().map(b => ({ A: 'T', T: 'A', C: 'G', G: 'C' }[b] || 'N')).join('');
-const traducir = s => (s.match(/.../g) || []).map((c, i) => {
+const traducir = (s, tabla = AA, met = true) => (s.match(/.../g) || []).map((c, i) => {
   const [a, b, d] = [...c].map(x => BASES.indexOf(x));
-  return i === 0 ? 'M' : (a < 0 || b < 0 || d < 0 ? 'X' : AA[16 * a + 4 * b + d]);
+  return i === 0 && met ? 'M' : (a < 0 || b < 0 || d < 0 ? 'X' : tabla[16 * a + 4 * b + d]);
 }).join('').replace(/\*$/, '');
 
-function buscarORF(seq, min) {
+// opt: { inicios, fines, tabla }. inicios = null busca de stop a stop
+function buscarORF(seq, min, opt = {}) {
+  const { inicios = /^(ATG|GTG|TTG)$/, fines = /^(TAA|TAG|TGA)$/, tabla = AA } = opt;
   const n = seq.length, out = [];
   [['+', seq], ['-', revcomp(seq)]].forEach(([hebra, s], h) => {
     for (let f = 0; f < 3; f++) {
-      let ini = null;
+      let ini = inicios ? null : f;
       for (let i = f; i + 3 <= n; i += 3) {
         const c = s.slice(i, i + 3);
-        if (ini === null && /^(ATG|GTG|TTG)$/.test(c)) ini = i;
-        else if (ini !== null && /^(TAA|TAG|TGA)$/.test(c)) {
+        if (ini === null && inicios.test(c)) ini = i;
+        else if (ini !== null && fines.test(c)) {
           if ((i - ini) / 3 >= min) out.push({
             a: hebra === '+' ? ini + 1 : n - i - 2, b: hebra === '+' ? i + 3 : n - ini,
-            hebra, marco: h * 3 + f, proteina: traducir(s.slice(ini, i + 3))
+            hebra, marco: h * 3 + f, proteina: traducir(s.slice(ini, i + 3), tabla, !!inicios)
           });
-          ini = null;
+          ini = inicios ? null : i + 3;
         }
       }
     }
