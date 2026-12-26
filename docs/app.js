@@ -13,7 +13,7 @@ function pintar() {
     orfs.map(o => `<tr><td>${o.a}</td><td>${o.b}</td><td>${o.hebra}</td><td>${o.proteina.length}</td><td class="prot">${o.proteina}</td></tr>`).join('');
 }
 $('min').oninput = pintar;
-$('ejemplo').onclick = () => { seq = EJEMPLO; $('entrada').value = ''; pintar(); };
+$('ejemplo').onclick = () => { seq = EJEMPLO; $('entrada').value = '>NC_005816 pPCP1\n' + EJEMPLO.match(/.{1,70}/g).join('\n'); $('min').value = 90; pintar(); };
 $('analizar').onclick = () => {
   const t = $('entrada').value.trim();
   const s = t.replace(/^>.*$/gm, '').replace(/\s/g, '').toUpperCase();
