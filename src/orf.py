@@ -77,6 +77,7 @@ def report(seq, cds, orfs):
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Cuántos genes recupera un buscador de ORF?</title>
 <style>body{{max-width:58rem;margin:auto;padding:1.5rem;font:1rem/1.6 Georgia,serif}}svg{{width:100%}}td,th{{padding:.2rem 1rem;text-align:right}}</style>
+<p><a href="/">← Volver a mi portafolio</a></p>
 <h1>¿Cuántos genes recupera un buscador de ORF?</h1>
 <p>Plásmido pPCP1 de <i>Yersinia pestis</i> (NC_005816): {n} pb, GC {gc(seq):.1f} %.</p>
 <p>Con un mínimo de 90 codones se recuperan <b>{hit} de {len(cds)}</b> genes anotados (sensibilidad {sens:.0%}, precisión {prec:.0%}).</p>
