@@ -27,6 +27,3 @@ Un solo plásmido, tratado como lineal; la referencia es en parte computacional.
 
 ## Datos
 NC_005816 (NCBI), copia tomada de los archivos de prueba de Biopython.
-
-## Autoría
-Código desarrollado con ayuda de un asistente de IA.
