@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let orfs = [];
+let orfs = [], desplazar = false;
 const INICIOS = { 1: /^(ATG|CTG|TTG)$/, 2: /^(ATG|ATA|ATT|ATC|GTG)$/, 11: /^(ATG|GTG|TTG|CTG|ATT|ATC|ATA)$/ };
 
 function elegir(i) {
@@ -46,6 +46,8 @@ async function buscar() {
       orfs.map((o, i) => `<tr onclick="elegir(${i})" style="cursor:pointer"><td><button>ORF${i + 1}</button></td><td>${o.hebra}</td><td>${o.marco % 3 + 1}</td><td>${o.hebra === '+' ? o.a : o.b}</td><td>${o.hebra === '+' ? o.b : o.a}</td><td>${o.b - o.a + 1}</td><td>${o.proteina.length}</td></tr>`).join('');
     $('estado').textContent = `${orfs.length} ORF en ${sub.length} nt`;
     elegir(0);
+    $('estado').textContent += ' · búsqueda lista a las ' + new Date().toLocaleTimeString();
+    if (desplazar) $('mapa').scrollIntoView({ behavior: 'smooth' });
   } catch (e) { $('estado').textContent = e.message; }
 }
 
@@ -54,8 +56,8 @@ function ejemplo() {
   $('desde').value = $('hasta').value = '';
   buscar();
 }
-$('analizar').onclick = buscar;
-$('ejemplo').onclick = ejemplo;
+$('analizar').onclick = () => { desplazar = true; buscar(); };
+$('ejemplo').onclick = () => { desplazar = true; ejemplo(); };
 $('limpiar').onclick = () => {
   $('entrada').value = $('desde').value = $('hasta').value = $('estado').textContent = '';
   orfs = []; $('mapa').innerHTML = $('tabla').innerHTML = ''; elegir(0);
